@@ -35,6 +35,9 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#ifndef ssize_t
+#define ssize_t long long
+#endif
 #endif
 
 // ========
@@ -248,6 +251,7 @@ CSTD_DEF String string_replace_cstr(String str, const char *old,
 CSTD_DEF void string_pop(String *s, size_t count);
 CSTD_DEF String string_read_file(const char *path);
 CSTD_DEF ssize_t string_find(String s, char c);
+CSTD_DEF size_t string_count(String s, char c);
 
 // ========
 // Str
@@ -334,6 +338,7 @@ CSTD_DEF Vec2 &operator/=(Vec2 &a, float b);
 CSTD_DEF IVec2 ivec2(int x, int y);
 CSTD_DEF IVec2 vec2_to_ivec2(Vec2 a);
 CSTD_DEF Vec2 ivec2_to_vec2(IVec2 a);
+CSTD_DEF IVec2 ivec2_sub(IVec2 a, IVec2 b);
 
 // ==================================
 // Vec 3
@@ -596,6 +601,12 @@ CSTD_DEF ssize_t string_find(String s, char c) {
   }
 
   return -1;
+}
+
+CSTD_DEF size_t string_count(String s, char c) {
+  size_t counter = 0;
+  STR_FOR(s, i) { counter += (s.data[i] == c) ? 1 : 0; }
+  return counter;
 }
 
 // ========
@@ -907,6 +918,10 @@ CSTD_DEF IVec2 ivec2(const int x, const int y) {
 }
 
 CSTD_DEF Vec2 ivec2_to_vec2(IVec2 a) { return vec2((float)a.x, (float)a.y); }
+
+CSTD_DEF IVec2 ivec2_sub(IVec2 a, IVec2 b) {
+  return ivec2(a.x - b.x, a.y - b.y);
+}
 
 // ==================================
 // Vec 3
